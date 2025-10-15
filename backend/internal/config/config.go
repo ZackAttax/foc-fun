@@ -29,10 +29,27 @@ type PostgresConfig struct {
 	Name string `yaml:"Name"`
 }
 
+type RewardConfig struct {
+	NonceSecretKey     string `yaml:"NonceSecretKey"`
+	NonceTTLMinutes    int    `yaml:"NonceTTLMinutes"`
+	MaxClaimsPerDevice int    `yaml:"MaxClaimsPerDevice"`
+}
+
+type PlayIntegrityConfig struct {
+	PackageName        string `yaml:"PackageName"`
+	ServiceAccountKey  string `yaml:"ServiceAccountKey"`
+	EnableDeviceRecall bool   `yaml:"EnableDeviceRecall"`
+	ClaimedRewardBit   int    `yaml:"ClaimedRewardBit"`
+	ManualAbuseFlagBit int    `yaml:"ManualAbuseFlagBit"`
+	CoolDownActiveBit  int    `yaml:"CoolDownActiveBit"`
+}
+
 type Config struct {
-	Api      ApiConfig      `yaml:"Api"`
-	Consumer ConsumerConfig `yaml:"Consumer"`
-	Postgres PostgresConfig `yaml:"Postgres"`
+	Api           ApiConfig           `yaml:"Api"`
+	Consumer      ConsumerConfig      `yaml:"Consumer"`
+	Postgres      PostgresConfig      `yaml:"Postgres"`
+	Reward        RewardConfig        `yaml:"Reward"`
+	PlayIntegrity PlayIntegrityConfig `yaml:"PlayIntegrity"`
 }
 
 var Conf *Config

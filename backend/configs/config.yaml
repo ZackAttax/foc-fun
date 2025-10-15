@@ -21,3 +21,14 @@ Postgres:
   Port: 5432
   User: foc-fun-user
   Name: foc-fun-db
+Reward:
+  NonceSecretKey: "change-this-secret-key-in-production"
+  NonceTTLMinutes: 5
+  MaxClaimsPerDevice: 3
+PlayIntegrity:
+  PackageName: "com.example.foc-fun"
+  ServiceAccountKey: ""
+  EnableDeviceRecall: false
+  ClaimedRewardBit: 1
+  ManualAbuseFlagBit: 2
+  CoolDownActiveBit: 3

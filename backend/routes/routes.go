@@ -18,4 +18,5 @@ func InitRoutes() {
 	InitBaseRoutes()
 	InitRegistryRoutes()
 	InitEventsRoutes()
+	InitRewardRoutes()
 }
